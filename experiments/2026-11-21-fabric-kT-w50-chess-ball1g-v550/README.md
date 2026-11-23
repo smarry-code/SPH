@@ -265,6 +265,13 @@ claude-compute занят чужим 1T): задача `chess16_through`, `scrip
 
 ## Рисунки
 
+- `fig/chess_sections.{png,svg}` — сечения итоговой ткани 4T (flip, same; y = 0 и y = p) для отчёта; скрипт
+  `scripts/report_sections.py` (сцены 4T сгенерированы на 8t, `~/fabric_kT/chess_report`).
+- `fig/chess_shot_<flip|same>_<14|15>T.png` — сечение y = 0 по кадрам итоговых выстрелов 14T (П) и 15T (НП; SVG по 5 МБ не в git — `~/fabric_kT/chess_report/shots` на 8t);
+  `fig/chess_shots_history.{png,svg}` — v_z, z_c, разрывы нитей и стяжек; `fig/chess_shots_energy.{png,svg}` — баланс
+  энергии. Скрипт `scripts/report_shots.py` (считался на 8t по каталогам `~/fabric_kT/chess_strong`). В отчёт
+  (`report/report.md`) вошли как рис. 8а и 23–28.
+
 - `fig/chess_section.pdf` — схема (до генератора): вид сверху, сечения, шов крупно, пакет 20T; оба режима.
   Скрипт `scripts/chess_section.py`.
 - `fig/chess_generated.pdf` — сгенерированная ткань 2T по файлам сцены (`guo2019_fabric.fib`, раскладка): вид сверху
