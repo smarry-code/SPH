@@ -8,7 +8,9 @@
 # дальше выстрелы ставит драйвер по ~/proj_runs/threads_free.sh (FREE >= 4).
 set -u
 W=${1:-$HOME/guo_mu027_proj}; MU=${2:-0.27}
-BIN=$W/src/build-elog/guo2019_shot
+# CONTACT_EXTRA -- ключи режима контакта (по умолчанию проекция); BIN -- сборка (по умолчанию W/src)
+CONTACT_EXTRA=${CONTACT_EXTRA:---ff-contact-predictor=1 --fs-contact-predictor=1}
+BIN=${BIN:-$W/src/build-elog/guo2019_shot}
 cd "$W" || exit 1
 log() { echo "$(date '+%F %T') $*" >> "$W/sweep.log"; }
 if [ ! -e "$W/.waited" ]; then
@@ -22,7 +24,7 @@ pair() {  # CFG VLO VHI
   env -u OMP_NUM_THREADS python3 "$W/window_bisect.py" --work="$D" --bin="$BIN" \
     --fib="$W/twaron_s25_dmg0.00415.fib" --fiber-E=8e10 --eps-break=0.05 --config="$CFG" --level=base \
     --contact=3 --mu="$MU" --verdict-ball --vmin="$VLO" --v-first="$VHI" --vmax="$VHI" --tol=100 --max-rounds=1 \
-    --extra="--dt-scale=0.5 --ff-contact-predictor=1 --fs-contact-predictor=1" --threads=4 --threads-single=4 \
+    --extra="--dt-scale=0.5 $CONTACT_EXTRA" --threads=4 --threads-single=4 \
     --t-max=1.5e-3 --t-max-long=3e-3 --save-t=1e-4 --energy-log=100 --checkpoint-every=20000 \
     --min-uptime=600 --slot-poll=300 --slot-verify-s=120 \
     >> "$D/driver.out" 2>&1
@@ -32,6 +34,6 @@ pair() {  # CFG VLO VHI
 }
 pair 1T 73 79;   r1=$?
 pair 2T 144 150; r2=$?
-bash "$W/run_viz.sh" "$W" "$MU" >> "$W/viz.log" 2>&1; log "визуализации: rc=$?"
+bash "$(dirname "$0")/run_viz.sh" "$W" "$MU" >> "$W/viz.log" 2>&1; log "визуализации: rc=$?"
 log "серия завершена, rc 1T=$r1 2T=$r2"
 [ $r1 -eq 0 ] && [ $r2 -eq 0 ]
